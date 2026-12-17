@@ -1,3 +1,7 @@
+import { signOut } from "firebase/auth";
+import { auth } from "../firebase";
+import { useAuth } from "../AuthContext";
+
 const links = [
   { label: "Home", href: "/" },
   { label: "Contact", href: "/contact" },
@@ -6,7 +10,10 @@ const links = [
 ];
 
 export default function Navbar() {
+  const { user } = useAuth();
   const active = "Home";
+
+  const visibleLinks = user ? links.filter((l) => l.label !== "Sign Up") : links;
 
   return (
     <header className="navbar">
@@ -14,7 +21,7 @@ export default function Navbar() {
 
       <nav aria-label="Main">
         <ul className="navbar__links">
-          {links.map(({ label, href }) => (
+          {visibleLinks.map(({ label, href }) => (
             <li key={label}>
               <a
                 href={href}
@@ -46,6 +53,12 @@ export default function Navbar() {
         <button className="icon-btn" type="button" aria-label="Cart">
           <img src="/Cart.png" alt="" width="32" height="32" />
         </button>
+
+        {user && (
+          <button className="logout-btn" type="button" onClick={() => signOut(auth)}>
+            Logout
+          </button>
+        )}
       </div>
     </header>
   );

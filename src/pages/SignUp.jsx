@@ -1,5 +1,9 @@
 import { useState } from "react";
 import "./SignUp.css";
+import { useNavigate } from "react-router-dom";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+import { auth, db } from "../firebase";
 
 const fields = [
   { name: "firstName", type: "text", placeholder: "Enter First Name", icon: "/first-name-icon.png", autoComplete: "given-name" },
@@ -16,26 +20,48 @@ export default function SignUp() {
   const [form, setForm] = useState(initialForm);
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState("");
-
+const navigate = useNavigate();
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    if (form.password.length < 6) {
-      setError("Password must be at least 6 characters.");
-      return;
-    }
-    if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
+  if (form.password.length < 6) {
+    setError("Password must be at least 6 characters.");
+    return;
+  }
+  if (form.password !== form.confirmPassword) {
+    setError("Passwords do not match.");
+    return;
+  }
 
+  try {
     setError("");
-    // TODO: connect Firebase here, e.g.
-    // createUserWithEmailAndPassword(auth, form.email, form.password)
-    console.log("Ready to register:", form.email);
-  };
+    const cred = await createUserWithEmailAndPassword(auth, form.email, form.password);
+
+    await updateProfile(cred.user, {
+      displayName: `${form.firstName} ${form.lastName}`,
+    });
+
+    
+    await setDoc(doc(db, "users", cred.user.uid), {
+      firstName: form.firstName,
+      lastName: form.lastName,
+      username: form.username,
+      email: form.email,
+      createdAt: serverTimestamp(),
+    });
+
+    navigate("/");
+  } catch (err) {
+    const messages = {
+      "auth/email-already-in-use": "This email is already registered.",
+      "auth/invalid-email": "Please enter a valid email.",
+      "auth/weak-password": "Password must be at least 6 characters.",
+    };
+    setError(messages[err.code] || "Something went wrong. Please try again.");
+  }
+};
 
   return (
     <main className="signup">

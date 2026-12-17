@@ -1,20 +1,32 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase";
 import "./SignIn.css";
 
 export default function SignIn() {
-  const [form, setForm] = useState({ username: "", password: "" });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+  try {
     setError("");
-    
-    console.log("Ready to log in:", form.username);
-  };
-
+    await signInWithEmailAndPassword(auth, form.email, form.password);
+    navigate("/");
+  } catch (err) {
+    const messages = {
+      "auth/invalid-credential": "Wrong email or password.",
+      "auth/invalid-email": "Please enter a valid email.",
+      "auth/too-many-requests": "Too many attempts. Try again later.",
+    };
+    setError(messages[err.code] || "Something went wrong. Please try again.");
+  }
+};
   return (
     <main className="signin">
       <div className="signin__card">
@@ -22,18 +34,18 @@ export default function SignIn() {
           <h1 className="signin__title">Sign In</h1>
 
           <div className="signin__field">
-            <img src="/username-icon.png" alt="" width="28" height="28" />
-            <input
-              className="signin__input"
-              name="username"
-              type="text"
-              placeholder="Enter Username"
-              aria-label="Enter Username"
-              autoComplete="username"
-              value={form.username}
-              onChange={handleChange}
-              required
-            />
+            <img src="/email-icon.png" alt="" width="28" height="28" />
+           <input
+  className="signin__input"
+  name="email"
+  type="email"
+  placeholder="Enter Email"
+  aria-label="Enter Email"
+  autoComplete="email"
+  value={form.email}
+  onChange={handleChange}
+  required
+/>
           </div>
 
           <div className="signin__field">
@@ -64,7 +76,7 @@ export default function SignIn() {
           <button
             className="signin__btn"
             type="submit"
-            disabled={!form.username || !form.password}
+            disabled={!form.email || !form.password}
           >
             Login
           </button>
