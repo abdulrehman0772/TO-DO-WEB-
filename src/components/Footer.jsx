@@ -83,8 +83,8 @@ export default function Footer() {
       </div>
 
       <div className="footer__bottom">
-        <img src="/copyright.png" alt="" width="20" height="20" />
-        <span>Copyright Rimel 2022. All right reserved</span>
+        {/* <img src="/copyright.png" alt="" width="20" height="20" /> */}
+        <span>© Copyright Rimel 2022. All right reserved</span>
       </div>
     </footer>
   );
