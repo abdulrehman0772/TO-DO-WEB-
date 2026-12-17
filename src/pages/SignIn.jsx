@@ -11,8 +11,7 @@ export default function SignIn() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setError("");
-    // TODO: connect Firebase here, e.g.
-    // signInWithEmailAndPassword(auth, email, form.password)
+    
     console.log("Ready to log in:", form.username);
   };
 
@@ -23,7 +22,7 @@ export default function SignIn() {
           <h1 className="signin__title">Sign In</h1>
 
           <div className="signin__field">
-            <img src="/icons/user.svg" alt="" width="28" height="28" />
+            <img src="/username-icon.png" alt="" width="28" height="28" />
             <input
               className="signin__input"
               name="username"
@@ -38,7 +37,7 @@ export default function SignIn() {
           </div>
 
           <div className="signin__field">
-            <img src="/icons/lock.svg" alt="" width="28" height="28" />
+            <img src="/pass-icon.png" alt="" width="28" height="28" />
             <input
               className="signin__input"
               name="password"
@@ -72,7 +71,7 @@ export default function SignIn() {
         </form>
 
         <div className="signin__art">
-          <img src="/images/signin-illustration.png" alt="" />
+          <img src="/hero-signin.png" alt="" />
         </div>
       </div>
     </main>

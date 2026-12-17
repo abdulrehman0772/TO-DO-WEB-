@@ -8,6 +8,7 @@ import BestSelling from "./components/BestSelling";
 import NewArrival from "./components/NewArrival";
 import Footer from "./components/Footer";
 import SignUp from "./pages/SignUp";
+import SignIn from "./pages/SignIn";
 import "./App.css";
 
 function Home() {
@@ -34,6 +35,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/signup" element={<SignUp />} />
+      <Route path="/signin" element={<SignIn />} />
     </Routes>
   );
 }
