@@ -5,6 +5,7 @@ import FlashSales from "./components/FlashSales";
 import Categories from "./components/Categories";
 import BestSelling from "./components/BestSelling";
 import NewArrival from "./components/NewArrival";
+import Footer from "./components/Footer";
 import "./App.css";
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         <BestSelling />
         <NewArrival />
       </main>
+      <Footer />
     </>
   );
 }

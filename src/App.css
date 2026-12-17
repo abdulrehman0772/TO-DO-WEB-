@@ -446,3 +446,197 @@ ul {
   grid-column: 2 / 4;
   grid-row: 1;
 }
+/* ---------- Services ---------- */
+.services {
+  display: flex;
+  justify-content: space-between;
+  margin: 101px 238px 101px 259px; /* top 101, right 238, bottom 101, left 259 */
+}
+
+.services__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.services__item img {
+  display: block;
+  width: 80px;
+  height: 80px;
+}
+
+.services__title {
+  margin: 24px 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  text-transform: uppercase;
+}
+
+.services__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+}
+/* ---------- Footer ---------- */
+.footer {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 1440px;
+  height: 440px;
+  /* margin: 0 auto; */
+  background: #000;
+  color: #fafafa;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 306px 264px 211px 198px 191px;
+  height: 380px;
+  padding: 80px 0 0 135px;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.footer__col a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer__heading {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+/* column 1 */
+.footer__col--brand {
+  gap: 0;
+}
+
+.footer__logo {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.72px;
+  line-height: 24px;
+}
+
+.footer__subscribe {
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.footer__offer {
+  margin: 0 0 16px;
+}
+
+.footer__form {
+  display: flex;
+  align-items: center;
+  width: 217px;
+  height: 48px;
+  padding: 0 8px 0 12px;
+  border: 1px solid #fafafa;
+  border-radius: 4px;
+}
+
+.footer__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: 400 16px "Poppins", sans-serif;
+  color: #fafafa;
+}
+
+.footer__input::placeholder {
+  color: #fafafa;
+  opacity: 0.4;
+}
+
+.footer__input:focus {
+  outline: none;
+}
+
+.footer__form:focus-within {
+  outline: 2px solid #db4444;
+  outline-offset: 2px;
+}
+
+.footer__send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* column 2 */
+.footer__address {
+  width: 175px;
+  margin: 0;
+}
+
+/* column 5 */
+.footer__col--app {
+  gap: 0;
+}
+
+.footer__col--app .footer__heading {
+  margin-bottom: 24px;
+}
+
+.footer__note {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 18px;
+  opacity: 0.7;
+}
+
+.footer__stores {
+  display: flex;
+  gap: 8px;
+}
+
+.footer__badges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__badges img,
+.footer__stores > img {
+  display: block;
+}
+
+.footer__social {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.footer__social img {
+  display: block;
+}
+
+/* bottom bar */
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 60px;
+  border-top: 1px solid rgba(250, 250, 250, 0.1);
+  font-size: 16px;
+  color: rgba(250, 250, 250, 0.4);
+}
