@@ -1,11 +1,12 @@
 export const navItems = [
-  { label: "Dashboard", icon: "/sidebar1.png" },
+  { label: "Dashboard", icon: "/sidebar1-active.png", activeIcon: "/sidebar1.png", path: "/dashboard" },
   { label: "Vital Task", icon: "/sidebar2.png" },
   { label: "My Task", icon: "/sidebar3.png" },
   { label: "Task Categories", icon: "/sidebar4.png" },
-  { label: "Settings", icon: "/sidebar5.png" },
+  { label: "Settings", icon: "/sidebar5.png", activeIcon: "/sidebar5.png", color:"rgba(255, 103, 103, 1)", path: "/settings" },
   { label: "Help", icon: "/sidebar6.png" },
 ];
+
 
 export const todoTasks = [
   {

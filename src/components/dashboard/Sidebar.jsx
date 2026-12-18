@@ -3,7 +3,7 @@ import { signOut } from "firebase/auth";
 import { auth } from "../../firebase";
 import { navItems } from "../../data/dashboardData";
 
-export default function Sidebar() {
+export default function Sidebar({ active = "Dashboard" }) {
   const navigate = useNavigate();
   const user = auth.currentUser;
 
@@ -21,18 +21,29 @@ export default function Sidebar() {
 
       <nav aria-label="Dashboard">
         <ul className="dash__nav">
-          {navItems.map(({ label, icon }) => (
-            <li key={label}>
-              <button
-                type="button"
-                className={label === "Dashboard" ? "dash__nav-item is-active" : "dash__nav-item"}
-              >
-                <img src={icon} alt=""  width="22.62" height="20"/>
-                
-                {label}
-              </button>
-            </li>
-          ))}
+          {navItems.map(({ label, icon, activeIcon, size, path }) => {
+            const isActive = label === active;
+
+            return (
+              <li key={label}>
+                <button
+                  type="button"
+                  className={isActive ? "dash__nav-item is-active" : "dash__nav-item"}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => path && navigate(path)}
+                >
+                  <span className="dash__nav-icon">
+                    <img
+                      src={isActive && activeIcon ? activeIcon : icon}
+                      alt=""
+                      style={size || { width: 24, height: 24 }}
+                    />
+                  </span>
+                  {label}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </nav>
 

@@ -9,7 +9,8 @@
 .dash__header {
   display: flex;
   align-items: center;
-  height: 102px;
+  min-height: 102px;
+  width:100%;
   padding-right: 70px;
   background: #fcfcfd;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
@@ -35,7 +36,7 @@
   margin-left: 47px;
   padding-left: 16px;
   background: #f5f8ff;
-  border-radius: 6px;
+  border-radius: 8px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
@@ -44,7 +45,7 @@
   min-width: 0;
   border: 0;
   background: transparent;
-  font: 400 12px "Poppins", sans-serif;
+  font: 600 12px "Poppins", sans-serif;
   color: #000;
 }
 
