@@ -1,9 +1,9 @@
 import { useState } from "react";
-import "./SignUp.css";
 import { useNavigate } from "react-router-dom";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../firebase";
+import "./SignUp.css";
 
 const fields = [
   { name: "firstName", type: "text", placeholder: "Enter First Name", icon: "/first-name-icon.png", autoComplete: "given-name" },
@@ -21,8 +21,9 @@ export default function SignUp() {
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-const navigate = useNavigate();
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+    const navigate = useNavigate();
+    const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
   e.preventDefault();

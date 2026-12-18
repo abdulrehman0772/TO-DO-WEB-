@@ -9,7 +9,7 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // returns an unsubscribe function, so React cleans it up
+    
     return onAuthStateChanged(auth, (u) => {
       setUser(u);
       setLoading(false);
