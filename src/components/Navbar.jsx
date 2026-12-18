@@ -1,6 +1,6 @@
+import { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase";
-import { useAuth } from "../AuthContext";
 
 const links = [
   { label: "Home", href: "/" },
@@ -10,10 +10,16 @@ const links = [
 ];
 
 export default function Navbar() {
-  const { user } = useAuth();
+  const [, setRefresh] = useState(0);
+  const user = auth.currentUser;
   const active = "Home";
 
   const visibleLinks = user ? links.filter((l) => l.label !== "Sign Up") : links;
+
+  const handleLogout = async () => {
+    await signOut(auth);
+    setRefresh((n) => n + 1); // re-render so the Logout button disappears
+  };
 
   return (
     <header className="navbar">
@@ -55,7 +61,7 @@ export default function Navbar() {
         </button>
 
         {user && (
-          <button className="logout-btn" type="button" onClick={() => signOut(auth)}>
+          <button className="logout-btn" type="button" onClick={handleLogout}>
             Logout
           </button>
         )}
