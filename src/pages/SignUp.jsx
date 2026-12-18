@@ -20,6 +20,7 @@ export default function SignUp() {
   const [form, setForm] = useState(initialForm);
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 const navigate = useNavigate();
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -35,15 +36,17 @@ const navigate = useNavigate();
     return;
   }
 
+
   try {
     setError("");
+    setLoading(true);
     const cred = await createUserWithEmailAndPassword(auth, form.email, form.password);
 
     await updateProfile(cred.user, {
       displayName: `${form.firstName} ${form.lastName}`,
     });
 
-    
+
     await setDoc(doc(db, "users", cred.user.uid), {
       firstName: form.firstName,
       lastName: form.lastName,
@@ -60,6 +63,8 @@ const navigate = useNavigate();
       "auth/weak-password": "Password must be at least 6 characters.",
     };
     setError(messages[err.code] || "Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
   }
 };
 
@@ -105,8 +110,8 @@ const navigate = useNavigate();
             </p>
           )}
 
-          <button className="signup__btn" type="submit" disabled={!agree}>
-            Register
+          <button className="signup__btn" type="submit" disabled={!agree || loading}>
+            {loading ? "Registering..." : "Register"}
           </button>
 
           <p className="signup__switch">
