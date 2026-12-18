@@ -12,6 +12,7 @@ import SignIn from "./pages/SignIn";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Settings from "./pages/Settings";
+import ChangePassword from "./pages/ChangePassword";
 import "./App.css";
 
 function Home() {
@@ -52,6 +53,14 @@ export default function App() {
   element={
     <ProtectedRoute>
       <Settings />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/change-password"
+  element={
+    <ProtectedRoute>
+      <ChangePassword />
     </ProtectedRoute>
   }
 />

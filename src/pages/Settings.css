@@ -123,3 +123,19 @@
   font-size: 14px;
   font-weight: 500;
 }
+/* Change Password page */
+.account__title--short::after {
+  width: 101px;
+}
+
+.account__form--password {
+  min-height: 526px;
+}
+
+.account__btn--update {
+  min-width: 166px;
+}
+
+.account__btn--cancel {
+  min-width: 130px;
+}
