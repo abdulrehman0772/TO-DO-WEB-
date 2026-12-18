@@ -15,8 +15,8 @@ export default function Sidebar() {
   return (
     <aside className="dash__sidebar">
       <div className="dash__profile">
-        <h2>{user?.displayName || "User"}</h2>
-        <p>{user?.email}</p>
+        <h2>Sundar Pichai</h2>
+        <p>sundargurung360@gmail.com</p>
       </div>
 
       <nav aria-label="Dashboard">
@@ -27,7 +27,8 @@ export default function Sidebar() {
                 type="button"
                 className={label === "Dashboard" ? "dash__nav-item is-active" : "dash__nav-item"}
               >
-                <img src={icon} alt="" width="24" height="24" />
+                <img src={icon} alt=""  width="22.62" height="20"/>
+                
                 {label}
               </button>
             </li>
@@ -36,7 +37,7 @@ export default function Sidebar() {
       </nav>
 
       <button className="dash__nav-item dash__logout" type="button" onClick={handleLogout}>
-        <img src="/nav-logout.png" alt="" width="24" height="24" />
+        <img src="/logout.png" alt="" width="24" height="24" />
         Logout
       </button>
     </aside>

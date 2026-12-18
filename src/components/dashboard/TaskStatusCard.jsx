@@ -6,7 +6,7 @@ export default function TaskStatusCard() {
     <section className="dash__card dash__status">
       <div className="dash__card-head">
         <h2 className="dash__card-title">
-          <img src="/icon-status.png" alt="" width="22" height="22" />
+          <img src="/checkmark.png" alt="" width="22" height="22" />
           Task Status
         </h2>
       </div>

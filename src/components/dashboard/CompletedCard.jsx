@@ -6,7 +6,7 @@ export default function CompletedCard() {
     <section className="dash__card dash__completed">
       <div className="dash__card-head">
         <h2 className="dash__card-title">
-          <img src="/icon-completed.png" alt="" width="22" height="22" />
+          <img src="/bookmark.png" alt="" width="23" height="22" />
           Completed Task
         </h2>
       </div>

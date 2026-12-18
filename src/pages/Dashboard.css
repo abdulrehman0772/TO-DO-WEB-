@@ -178,8 +178,7 @@
   gap: 3px;
 }
 
-.dash__team img,
-.dash__more {
+.dash__team imgS {
   width: 38px;
   height: 38px;
   border-radius: 6px;
@@ -208,14 +207,15 @@
   font-size: 14px;
 }
 
+
 /* panel + cards */
 .dash__panel {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 16px;
-  min-height: 767px;
+  min-height: 719px;
   padding: 28px;
-  background: #f5f8ff;
+  background: rgba(245, 248, 255, 1);
   border: 1px solid rgba(0, 0, 0, 0.15);
 }
 
@@ -443,4 +443,10 @@
 .done__img {
   border-radius: 10px;
   object-fit: cover;
+}
+/* keep the whole page the size of the design and center it when the screen is wider */
+.dash {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
 }

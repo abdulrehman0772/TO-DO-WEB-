@@ -1,10 +1,10 @@
 export const navItems = [
-  { label: "Dashboard", icon: "/nav-dashboard-active.png" },
-  { label: "Vital Task", icon: "/nav-vital.png" },
-  { label: "My Task", icon: "/nav-mytask.png" },
-  { label: "Task Categories", icon: "/nav-categories.png" },
-  { label: "Settings", icon: "/nav-settings.png" },
-  { label: "Help", icon: "/nav-help.png" },
+  { label: "Dashboard", icon: "/sidebar1.png" },
+  { label: "Vital Task", icon: "/sidebar2.png" },
+  { label: "My Task", icon: "/sidebar3.png" },
+  { label: "Task Categories", icon: "/sidebar4.png" },
+  { label: "Settings", icon: "/sidebar5.png" },
+  { label: "Help", icon: "/sidebar6.png" },
 ];
 
 export const todoTasks = [
@@ -15,7 +15,7 @@ export const todoTasks = [
     priority: "Moderate",
     status: "Not Started",
     created: "20/06/2023",
-    image: "/task1.png",
+    image: "/t-image.png",
   },
   {
     id: 2,
@@ -24,7 +24,7 @@ export const todoTasks = [
     priority: "Moderate",
     status: "In Progress",
     created: "20/06/2023",
-    image: "/task2.png",
+    image: "/t-image.png",
   },
   {
     id: 3,
@@ -33,7 +33,7 @@ export const todoTasks = [
     priority: "Moderate",
     status: "In Progress",
     created: "19/06/2023",
-    image: "/task3.png",
+    image: "/t-image.png",
   },
 ];
 
@@ -43,14 +43,14 @@ export const completedTasks = [
     title: "Walk the dog",
     text: "Take the dog to the park and bring treats as well.",
     done: "2 days ago.",
-    image: "/done1.png",
+    image: "/t-image.png",
   },
   {
     id: 2,
     title: "Conduct meeting",
     text: "Meet with the client and finalize requirements.",
     done: "2 days ago.",
-    image: "/done2.png",
+    image: "/t-image.png",
   },
 ];
 

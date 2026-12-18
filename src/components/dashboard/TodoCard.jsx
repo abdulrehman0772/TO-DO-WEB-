@@ -11,17 +11,17 @@ export default function TodoCard() {
     <section className="dash__card dash__todo">
       <div className="dash__card-head">
         <h2 className="dash__card-title">
-          <img src="/icon-todo.png" alt="" width="22" height="22" />
+          <img src="/Pending.png" alt="" width="22" height="22" />
           To-Do
         </h2>
         <button className="dash__add" type="button">
-          <img src="/icon-add.png" alt="" width="14" height="14" />
+          <img src="/plus-icon.png" alt="" width="14" height="14" />
           Add task
         </button>
       </div>
 
-      <p className="dash__todo-date">
-        <strong>{todoDate}</strong> <span>• Today</span>
+      <p className="dash__todo-date">20 June<span> •Today</span>
+        
       </p>
 
       <ul className="dash__tasks">

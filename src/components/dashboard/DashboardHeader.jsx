@@ -23,20 +23,20 @@ export default function DashboardHeader() {
           onChange={(e) => setQuery(e.target.value)}
         />
         <button type="submit" aria-label="Search">
-          <img src="/dash-search.png" alt="" width="20" height="20" />
+          <img src="/Search2.png" alt="" width="20" height="20" />
         </button>
       </form>
 
       <div className="dash__header-right">
         <button className="dash__icon-btn" type="button" aria-label="Notifications">
-          <img src="/dash-bell.png" alt="" width="20" height="20" />
+          <img src="/notify.png" alt="" width="20" height="20" />
         </button>
         <button className="dash__icon-btn" type="button" aria-label="Calendar">
-          <img src="/dash-calendar.png" alt="" width="20" height="20" />
+          <img src="/calendar.png" alt="" width="20" height="20" />
         </button>
         <div className="dash__date">
-          <span>{weekday}</span>
-          <span>{dateText}</span>
+          <span>Tuesday</span>
+          <span>20/06/2023</span>
         </div>
       </div>
     </header>
