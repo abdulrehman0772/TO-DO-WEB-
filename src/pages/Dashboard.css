@@ -21,7 +21,7 @@
   width: 345px;
   padding-left: 72px;
   font-size: 32px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dash__logo span {
@@ -405,7 +405,7 @@
   color: #05a301;
 }
 
-/* status circle (a button, so one click moves the task forward) */
+
 .task__dot {
   position: absolute;
   top: 12px;
@@ -416,12 +416,10 @@
   border: 2px solid;
   border-radius: 50%;
   background: transparent;
-  cursor: pointer;
+  
 }
 
-.task__dot:hover {
-  transform: scale(1.15);
-}
+
 
 .task__dot--not-started {
   border-color: #f21e1e;

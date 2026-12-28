@@ -265,3 +265,6 @@
 .atd__date input:invalid::-webkit-datetime-edit {
   opacity: 0;
 }
+.atd__title--short::after {
+  width: 42px;
+}

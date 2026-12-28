@@ -3,6 +3,7 @@ import { addDoc, collection, deleteDoc, doc, getDocs, query, updateDoc, where } 
 import { auth, db } from "./firebase";
 
 let tasks = [];
+let selectedId = null;
 const refreshers = new Set();
 
 // re-renders every card that called watchTasks
@@ -20,6 +21,7 @@ export function getTasks() {
 
 export function clearTasks() {
   tasks = [];
+  selectedId = null;
   notify();
 }
 
@@ -106,4 +108,32 @@ export function timeAgo(ms) {
   const days = dys - (dys % 1);
 
   return `${days} day${days === 1 ? "" : "s"} ago`;
+}
+export function selectTask(id) {
+  selectedId = id;
+  notify();
+}
+
+// only tasks with Extreme priority
+export function getVitalTasks() {
+  return tasks.filter((t) => t.priority === "Extreme");
+}
+
+function pickSelected(list) {
+  return list.find((t) => t.id === selectedId) || list[0] || null;
+}
+
+// selected task among the Extreme ones (Vital Task page)
+export function getSelectedTask() {
+  return pickSelected(getVitalTasks());
+}
+
+// selected task among all tasks (My Task page)
+export function getSelectedAnyTask() {
+  return pickSelected(tasks);
+}
+export async function updateTask(id, changes) {
+  await updateDoc(doc(db, "tasks", id), changes);
+  tasks = tasks.map((t) => (t.id === id ? { ...t, ...changes } : t));
+  notify();
 }

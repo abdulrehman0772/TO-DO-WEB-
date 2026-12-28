@@ -6,8 +6,8 @@ const options = [
   { value: "Low", color: "#05A301" },
 ];
 
-export default function PriorityPicker() {
-  const [priority, setPriority] = useState("");
+export default function PriorityPicker({ initial = "" }) {
+  const [priority, setPriority] = useState(initial);
 
   return (
     <div className="atd__priority" role="group" aria-label="Priority">

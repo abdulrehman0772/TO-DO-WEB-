@@ -1,0 +1,143 @@
+.vital__main {
+  display: grid;
+  grid-template-columns: 424fr 512fr;
+  gap: 17px;
+  height: 838px;
+}
+
+.vital__list,
+.vital__detail {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  
+  border: 1px solid rgba(161, 163, 171, 0.63);
+  border-radius: 12px;
+}
+
+/* left panel */
+.vital__list {
+  padding: 24px 28px 28px;
+}
+
+
+.vital__title {
+  position: relative;
+  align-self: flex-start;
+  margin: 0 0 14px;
+  padding-bottom: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.vital__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44px;
+  height: 2px;
+  background: #f24e1e;
+}
+
+.vital__items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.vital__items > li {
+  flex-shrink: 0;
+}
+
+.task.vital-item {
+  min-height: 136px;
+  padding: 14px 24px 10px 38px;
+  cursor: pointer;
+}
+
+.task.vital-item.is-selected {
+  background: #e9ebf3;
+}
+
+/* right panel */
+.vital__detail {
+  padding: 20px 20px 78px;
+}
+
+.vital__head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.vital__img {
+  flex-shrink: 0;
+  width: 159px;
+  height: 159px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.vital__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vital__name {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.vital__info p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.vital__info .vital__created {
+  color: #a1a3ab;
+}
+
+/* line breaks and numbered lists typed in the description are kept */
+.vital__desc {
+  flex: 1;
+  min-height: 0;
+  margin: 24px 0 0;
+  overflow-y: auto;
+  color: #747474;
+  font-size: 15px;
+  line-height: 29px;
+  white-space: pre-wrap;
+}
+
+.vital__actions {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.vital__actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 6px;
+  background: rgba(255, 103, 103, 1);
+}
+.vital__desc strong {
+  color: #000;
+  font-weight: 600;
+}

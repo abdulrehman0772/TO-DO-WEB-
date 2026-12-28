@@ -13,6 +13,8 @@ import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Settings from "./pages/Settings";
 import ChangePassword from "./pages/ChangePassword";
+import VitalTask from "./pages/VitalTask";
+import MyTask from "./pages/MyTask";
 import "./App.css";
 
 function Home() {
@@ -61,6 +63,22 @@ export default function App() {
   element={
     <ProtectedRoute>
       <ChangePassword />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/vital-task"
+  element={
+    <ProtectedRoute>
+      <VitalTask />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/my-task"
+  element={
+    <ProtectedRoute>
+      <MyTask />
     </ProtectedRoute>
   }
 />

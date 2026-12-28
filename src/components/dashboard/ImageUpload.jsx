@@ -1,11 +1,13 @@
 import { useState } from "react";
 
-export default function ImageUpload() {
-  const [preview, setPreview] = useState("");
+export default function ImageUpload({ initial = "" }) {
+  const [preview, setPreview] = useState(initial);
   const [dragging, setDragging] = useState(false);
 
   const showPreview = (file) => {
-    setPreview(file && file.type.startsWith("image/") ? URL.createObjectURL(file) : "");
+    setPreview(
+      file && file.type.startsWith("image/") ? URL.createObjectURL(file) : initial
+    );
   };
 
   const handleDrop = (e) => {

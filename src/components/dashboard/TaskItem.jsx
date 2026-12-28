@@ -3,14 +3,19 @@ import { advanceTask, deleteTask, formatDate } from "../../tasks";
 
 const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
 
-const hint = {
-  "Not Started": "Click to mark as In Progress",
-  "In Progress": "Click to mark as Completed",
+const nextLabel = {
+  "Not Started": "Mark as In Progress",
+  "In Progress": "Mark as Completed",
 };
 
 export default function TaskItem({ task }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { id, title, description, priority, status, date, image } = task;
+
+  const handleStatus = () => {
+    setMenuOpen(false);
+    advanceTask(id).catch((err) => console.error(err));
+  };
 
   const handleDelete = () => {
     if (!window.confirm("Delete this task?")) return;
@@ -19,13 +24,7 @@ export default function TaskItem({ task }) {
 
   return (
     <li className={image ? "task" : "task task--no-image"}>
-      <button
-        className={`task__dot task__dot--${slug(status)}`}
-        type="button"
-        title={hint[status]}
-        aria-label={hint[status]}
-        onClick={() => advanceTask(id).catch((err) => console.error(err))}
-      />
+      <span className={`task__dot task__dot--${slug(priority)}`} />
 
       <button
         className="task__more"
@@ -39,6 +38,11 @@ export default function TaskItem({ task }) {
 
       {menuOpen && (
         <div className="task__menu">
+          {nextLabel[status] && (
+            <button className="task__menu-action" type="button" onClick={handleStatus}>
+              {nextLabel[status]}
+            </button>
+          )}
           <button type="button" onClick={handleDelete}>Delete</button>
         </div>
       )}
