@@ -5,8 +5,8 @@ export default function UserSummary() {
 
   return (
     <div className="account__user">
-      <h2>Sundar Gurung</h2>
-      <p>sundargurung360@gmail.com</p>
+      <h2>{user?.displayName || "User"}</h2>
+      <p>{user?.email}</p>
     </div>
   );
 }

@@ -20,8 +20,8 @@ export default function TodoCard() {
         </button>
       </div>
 
-      <p className="dash__todo-date">20 June<span> •Today</span>
-        
+      <p className="dash__todo-date">
+        <strong>{todoDate}</strong> <span>• Today</span>
       </p>
 
       <ul className="dash__tasks">

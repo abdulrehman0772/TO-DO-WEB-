@@ -15,8 +15,8 @@ export default function Sidebar({ active = "Dashboard" }) {
   return (
     <aside className="dash__sidebar">
       <div className="dash__profile">
-        <h2>Sundar Pichai</h2>
-        <p>sundargurung360@gmail.com</p>
+        <h2>{user?.displayName || "User"}</h2>
+        <p>{user?.email}</p>
       </div>
 
       <nav aria-label="Dashboard">

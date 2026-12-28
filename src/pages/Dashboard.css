@@ -264,7 +264,12 @@
 
 .dash__todo-date {
   margin: 0 0 14px;
-  font-size: 14px;
+  font-size: 12px;
+
+  
+}
+.dash__todo-date strong {
+  font-weight: 400; 
 }
 
 .dash__todo-date span {

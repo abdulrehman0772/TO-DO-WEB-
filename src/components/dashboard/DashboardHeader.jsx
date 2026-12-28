@@ -6,7 +6,7 @@ export default function DashboardHeader() {
 
   const today = new Date();
   const weekday = today.toLocaleDateString("en-US", { weekday: "long" });
-  const dateText = today.toLocaleDateString("en-GB");
+  const dateText = today.toLocaleDateString("en-GB"); // 28/12/2026
 
   return (
     <header className="dash__header">
@@ -35,8 +35,8 @@ export default function DashboardHeader() {
           <img src="/calendar.png" alt="" width="20" height="20" />
         </button>
         <div className="dash__date">
-          <span>Tuesday</span>
-          <span>20/06/2023</span>
+          <span>{weekday}</span>
+          <span>{dateText}</span>
         </div>
       </div>
     </header>
