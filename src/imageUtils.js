@@ -7,10 +7,17 @@ export function resizeImage(file, max = 320) {
       const img = new Image();
       img.onerror = reject;
       img.onload = () => {
-        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const largest = img.width > img.height ? img.width : img.height;
+const ratio = max / largest;
+const scale = ratio < 1 ? ratio : 1;
         const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
+        function roundNumber(num) {
+  const whole = num - (num % 1);
+  return num % 1 >= 0.5 ? whole + 1 : whole;
+}
+
+canvas.width = roundNumber(img.width * scale);
+canvas.height = roundNumber(img.height * scale);
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
         resolve(canvas.toDataURL("image/jpeg", 0.8));
       };

@@ -1,3 +1,4 @@
+
 import { addDoc, collection, deleteDoc, doc, getDocs, query, updateDoc, where } from "firebase/firestore";
 import { auth, db } from "./firebase";
 
@@ -77,20 +78,32 @@ export async function advanceTask(id) {
   tasks = tasks.map((t) => (t.id === id ? { ...t, ...changes } : t));
   notify();
 }
+
 export async function deleteTask(id) {
   await deleteDoc(doc(db, "tasks", id));
   tasks = tasks.filter((t) => t.id !== id);
   notify();
 }
 
-export const formatDate = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+export const formatDate = (iso) =>
+  iso ? iso.split("-").reverse().join("/") : "";
 
 export function timeAgo(ms) {
-  const mins = Math.floor((Date.now() - ms) / 60000);
+  const mins = (Date.now() - ms) / 60000;
+  const minutes = mins - (mins % 1);
+
   if (mins < 1) return "just now";
-  if (mins < 60) return `${mins} minute${mins === 1 ? "" : "s"} ago`;
-  const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
-  const days = Math.floor(hours / 24);
+  if (mins < 60)
+    return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+
+  const hrs = minutes / 60;
+  const hours = hrs - (hrs % 1);
+
+  if (mins < 1440)
+    return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+
+  const dys = hours / 24;
+  const days = dys - (dys % 1);
+
   return `${days} day${days === 1 ? "" : "s"} ago`;
 }
