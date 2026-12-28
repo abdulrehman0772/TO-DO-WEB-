@@ -2,15 +2,17 @@ import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase";
 import { navItems } from "../../data/dashboardData";
+import { clearTasks } from "../../tasks";
 
 export default function Sidebar({ active = "Dashboard" }) {
   const navigate = useNavigate();
   const user = auth.currentUser;
 
   const handleLogout = async () => {
-    await signOut(auth);
-    navigate("/signin");
-  };
+  await signOut(auth);
+  clearTasks();
+  navigate("/signin");
+};
 
   return (
     <aside className="dash__sidebar">

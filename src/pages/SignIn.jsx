@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
+import { loadTasks } from "../tasks";
 import "./SignIn.css";
 
 export default function SignIn() {
@@ -17,7 +18,8 @@ export default function SignIn() {
   try {
     setError("");
     await signInWithEmailAndPassword(auth, form.email, form.password);
-    navigate("/");
+await loadTasks();
+navigate("/");
   } catch (err) {
     const messages = {
       "auth/invalid-credential": "Wrong email or password.",

@@ -1,0 +1,267 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap");
+
+.atd__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  padding: 16px;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+
+
+.atd {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 918px;
+  height: 708px;
+  margin: auto; /* centers it left-right and top-bottom */
+  padding: 30px 61px;
+  background: #fafafa;
+  border-radius: 5px;
+  color: #000;
+  font-family: "Inter", sans-serif;
+}
+
+.atd__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.atd__title {
+  position: relative;
+  margin: 0;
+  padding-bottom: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.atd__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 96px;
+  height: 2px;
+  background: #f24e1e;
+}
+
+.atd__back {
+  margin-top: 4px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+
+
+.atd__field {
+  margin-bottom: 20px;
+}
+
+.atd__label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.atd__input,
+.atd__textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 510px;
+  max-width: 100%;
+  border: 1px solid rgba(161, 163, 171, 0.64);
+  border-radius: 6px;
+  background: #fafafa;
+  font: 400 14px "Inter", sans-serif;
+  color: #000;
+}
+
+.atd__input {
+  height: 37px;
+  padding: 0 14px;
+}
+
+
+
+.atd__textarea::placeholder {
+  color: #a1a3ab;
+}
+
+.atd__input:focus,
+.atd__textarea:focus {
+  outline: none;
+  border-color: #f24e1e;
+}
+
+/* date field with your own calendar icon */
+.atd__date {
+  position: relative;
+  width: 510px;
+  max-width: 100%;
+}
+
+.atd__date .atd__input {
+  position: relative;
+  width: 100%;
+}
+
+.atd__date img {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.atd__date input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* priority */
+.atd__priority {
+  margin-bottom: 16px;
+}
+
+.atd__priority-row {
+  display: flex;
+  gap: 54px;
+}
+
+.atd__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a8a8a;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.atd__option i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.atd__option input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0 0 0 1px;
+  border: 1px solid #a1a3ab;
+  border-radius: 3px;
+  background: #fafafa;
+  cursor: pointer;
+}
+
+.atd__option input:checked {
+  border-color: #f24e1e;
+  background: #f24e1e;
+  box-shadow: inset 0 0 0 3px #fafafa;
+}
+
+/* description + upload */
+.atd__lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 211px;
+  gap: 39px;
+}
+
+.atd__box {
+  margin-top: 24px;
+  padding: 17px;
+  border: 1px solid #a1a3ab;
+}
+
+.atd__textarea {
+  width: 100%;
+  height: 180px;
+  padding: 14px;
+  resize: none;
+}
+
+.atd__drop {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 180px;
+  padding: 12px;
+  border: 1px solid #a9b4d9;
+  border-radius: 6px;
+  color: #a1a3ab;
+  font-size: 13px;
+  text-align: center;
+}
+
+.atd__drop p {
+  margin: 0;
+}
+
+.atd__drop.is-dragging {
+  border-color: #f24e1e;
+  background: #fff3ef;
+}
+
+.atd__preview {
+  max-width: 100%;
+  max-height: 120px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.atd__browse {
+  margin-top: 6px;
+  padding: 5px 16px;
+  border: 1px solid #a1a3ab;
+  border-radius: 6px;
+  color: #8a8a8a;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.atd__done {
+  display: block;
+  width: 91px;
+  height: 34px;
+  margin: 24px 0 0 21px;
+  border-radius: 4px;
+  background: #f24e1e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+.atd__error {
+  position: absolute;
+  left: 82px;
+  bottom: 37px;
+  margin: 0;
+  color: #d32f2f;
+  font-size: 14px;
+}
+
+.atd__done:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.atd__date input:invalid::-webkit-datetime-edit {
+  opacity: 0;
+}

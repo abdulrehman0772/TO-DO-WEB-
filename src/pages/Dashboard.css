@@ -213,8 +213,9 @@
 .dash__panel {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
   gap: 16px;
-  min-height: 719px;
+  height: 719px; 
   padding: 28px;
   background: rgba(245, 248, 255, 1);
   border: 1px solid rgba(0, 0, 0, 0.15);
@@ -231,6 +232,14 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+  min-height: 0;
+}
+
+.dash__todo,
+.dash__completed {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .dash__completed {
@@ -265,11 +274,10 @@
 .dash__todo-date {
   margin: 0 0 14px;
   font-size: 12px;
-
-  
 }
+
 .dash__todo-date strong {
-  font-weight: 400; 
+  font-weight: 400;
 }
 
 .dash__todo-date span {
@@ -277,17 +285,29 @@
   font-size: 12px;
 }
 
-/* task cards */
+/* task lists scroll vertically */
 .dash__tasks,
 .dash__done-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
+.dash__empty {
+  padding: 24px;
+  color: #a1a3ab;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* task cards */
 .task,
 .done {
   position: relative;
+  flex-shrink: 0;
   border: 1px solid #a1a3ab;
   border-radius: 10px;
   background: #fff;
@@ -300,6 +320,12 @@
   align-items: center;
   min-height: 168px;
   padding: 16px 33px 12px 40px;
+}
+
+/* tasks saved without a picture */
+.task--no-image,
+.done--no-image {
+  grid-template-columns: 1fr;
 }
 
 .task__text h3,
@@ -318,6 +344,15 @@
   line-height: 1.45;
 }
 
+/* long descriptions stop at 3 lines */
+.task__text p,
+.done__text p:first-of-type {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .task__img {
   border-radius: 12px;
   object-fit: cover;
@@ -326,7 +361,7 @@
 .task__meta {
   display: flex;
   gap: 14px;
-  grid-column: 1 / 3;
+  grid-column: 1 / -1;
   margin-top: 10px;
   color: #555;
   font-size: 10px;
@@ -335,6 +370,18 @@
 .task__priority {
   color: #42ade2;
   font-weight: 400;
+}
+
+.task__priority--extreme {
+  color: #f21e1e;
+}
+
+.task__priority--moderate {
+  color: #42ade2;
+}
+
+.task__priority--low {
+  color: #05a301;
 }
 
 .task__created {
@@ -358,14 +405,22 @@
   color: #05a301;
 }
 
+/* status circle (a button, so one click moves the task forward) */
 .task__dot {
   position: absolute;
   top: 12px;
   left: 11px;
   width: 14px;
   height: 14px;
+  padding: 0;
   border: 2px solid;
   border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.task__dot:hover {
+  transform: scale(1.15);
 }
 
 .task__dot--not-started {
@@ -450,9 +505,32 @@
   border-radius: 10px;
   object-fit: cover;
 }
+
 /* keep the whole page the size of the design and center it when the screen is wider */
 .dash {
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
+}
+.task__menu {
+  position: absolute;
+  top: 24px;
+  right: 14px;
+  z-index: 5;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #a1a3ab;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.task__menu button {
+  display: block;
+  padding: 8px 18px;
+  color: #f21e1e;
+  font-size: 12px;
+}
+
+.task__menu button:hover {
+  background: #fdeaea;
 }

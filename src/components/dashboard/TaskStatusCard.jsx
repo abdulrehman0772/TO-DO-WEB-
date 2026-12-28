@@ -1,7 +1,23 @@
+import { useState } from "react";
 import DonutChart from "./DonutChart";
-import { stats } from "../../data/dashboardData";
+import { getTasks, watchTasks } from "../../tasks";
+
+const percent = (n, total) => (total ? Math.round((n / total) * 100) : 0);
 
 export default function TaskStatusCard() {
+  const [, setTick] = useState(0);
+  watchTasks(setTick);
+
+  const tasks = getTasks();
+  const total = tasks.length;
+  const count = (status) => tasks.filter((t) => t.status === status).length;
+
+  const stats = [
+    { label: "Completed", value: percent(count("Completed"), total), color: "#05A301" },
+    { label: "In Progress", value: percent(count("In Progress"), total), color: "#0225FF" },
+    { label: "Not Started", value: percent(count("Not Started"), total), color: "#F21E1E" },
+  ];
+
   return (
     <section className="dash__card dash__status">
       <div className="dash__card-head">

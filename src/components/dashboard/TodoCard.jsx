@@ -1,7 +1,15 @@
+import { useState } from "react";
 import TaskItem from "./TaskItem";
-import { todoTasks } from "../../data/dashboardData";
+import AddTaskDialog from "./AddTaskDialog";
+import { getTasks, watchTasks } from "../../tasks";
 
 export default function TodoCard() {
+  const [, setTick] = useState(0);
+  const [open, setOpen] = useState(false);
+  watchTasks(setTick);
+
+  const tasks = getTasks().filter((t) => t.status !== "Completed");
+
   const todoDate = new Date().toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
@@ -14,7 +22,7 @@ export default function TodoCard() {
           <img src="/Pending.png" alt="" width="22" height="22" />
           To-Do
         </h2>
-        <button className="dash__add" type="button">
+        <button className="dash__add" type="button" onClick={() => setOpen(true)}>
           <img src="/plus-icon.png" alt="" width="14" height="14" />
           Add task
         </button>
@@ -25,10 +33,15 @@ export default function TodoCard() {
       </p>
 
       <ul className="dash__tasks">
-        {todoTasks.map((task) => (
+        {tasks.length === 0 && (
+          <li className="dash__empty">No tasks yet. Click “Add task” to create one.</li>
+        )}
+        {tasks.map((task) => (
           <TaskItem key={task.id} task={task} />
         ))}
       </ul>
+
+      {open && <AddTaskDialog onClose={() => setOpen(false)} />}
     </section>
   );
 }

@@ -1,0 +1,96 @@
+import { addDoc, collection, deleteDoc, doc, getDocs, query, updateDoc, where } from "firebase/firestore";
+import { auth, db } from "./firebase";
+
+let tasks = [];
+const refreshers = new Set();
+
+// re-renders every card that called watchTasks
+function notify() {
+  refreshers.forEach((refresh) => refresh((n) => n + 1));
+}
+
+export function watchTasks(setTick) {
+  refreshers.add(setTick);
+}
+
+export function getTasks() {
+  return tasks;
+}
+
+export function clearTasks() {
+  tasks = [];
+  notify();
+}
+
+export async function loadTasks() {
+  const user = auth.currentUser;
+  tasks = [];
+
+  if (user) {
+    try {
+      const snap = await getDocs(
+        query(collection(db, "tasks"), where("userId", "==", user.uid))
+      );
+      tasks = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => b.createdAt - a.createdAt);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+  notify();
+}
+
+export async function addTask({ title, date, priority, description, image }) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Not logged in");
+
+  const data = {
+    userId: user.uid,
+    title,
+    date,
+    priority,
+    description,
+    image,
+    status: "Not Started",
+    createdAt: Date.now(),
+    completedAt: null,
+  };
+
+  const ref = await addDoc(collection(db, "tasks"), data);
+  tasks = [{ id: ref.id, ...data }, ...tasks];
+  notify();
+}
+
+const NEXT = { "Not Started": "In Progress", "In Progress": "Completed" };
+
+// Not Started -> In Progress -> Completed
+export async function advanceTask(id) {
+  const task = tasks.find((t) => t.id === id);
+  const status = NEXT[task?.status];
+  if (!status) return;
+
+  const changes =
+    status === "Completed" ? { status, completedAt: Date.now() } : { status };
+
+  await updateDoc(doc(db, "tasks", id), changes);
+  tasks = tasks.map((t) => (t.id === id ? { ...t, ...changes } : t));
+  notify();
+}
+export async function deleteTask(id) {
+  await deleteDoc(doc(db, "tasks", id));
+  tasks = tasks.filter((t) => t.id !== id);
+  notify();
+}
+
+export const formatDate = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+
+export function timeAgo(ms) {
+  const mins = Math.floor((Date.now() - ms) / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins} minute${mins === 1 ? "" : "s"} ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  const days = Math.floor(hours / 24);
+  return `${days} day${days === 1 ? "" : "s"} ago`;
+}
