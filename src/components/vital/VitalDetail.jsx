@@ -1,14 +1,20 @@
 import { useState } from "react";
-import { deleteTask, formatDate, getSelectedTask, watchTasks } from "../../tasks";
 import EditTaskDialog from "../dashboard/EditTaskDialog";
+import {
+  deleteTask,
+  formatDate,
+  getSelectedTask,
+  setTaskStatus,
+  watchTasks,
+} from "../../tasks";
 
 const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
 
-
 export default function VitalDetail() {
   const [, setTick] = useState(0);
+  const [editing, setEditing] = useState(false);
   watchTasks(setTick);
-const [editing, setEditing] = useState(false);
+
   const task = getSelectedTask();
 
   if (!task) {
@@ -24,6 +30,10 @@ const [editing, setEditing] = useState(false);
   const handleDelete = () => {
     if (!window.confirm("Delete this task?")) return;
     deleteTask(id).catch((err) => console.error(err));
+  };
+
+  const handleStatus = (next) => {
+    setTaskStatus(id, next).catch((err) => console.error(err));
   };
 
   return (
@@ -47,19 +57,35 @@ const [editing, setEditing] = useState(false);
       <p className="vital__desc">{description}</p>
 
       <div className="vital__actions">
-        <button type="button" aria-label="Delete task" onClick={handleDelete}>
-          <img src="/delete-icon.png" alt="" width="36" height="36" />
+        <button type="button" aria-label="Delete task" title="Delete" onClick={handleDelete}>
+          <img src="/delete-icon.png" alt="" width="32" height="32" />
         </button>
-         <button type="button" aria-label="Edit task" onClick={() => setEditing(true)}>
-  <img src="/completed-icon.png" alt="" width="32" height="32" />
-</button>
-        <button type="button" aria-label="Edit task">
+        <button type="button" aria-label="Edit task" title="Edit" onClick={() => setEditing(true)}>
+          <img src="/completed-icon.png" alt="" width="32" height="32" />
+        </button>
+        <button
+          type="button"
+          aria-label="Mark as completed"
+          title="Mark as Completed"
+          disabled={status === "Completed"}
+          onClick={() => handleStatus("Completed")}
+        >
           <img src="/tick-white.png" alt="" width="32" height="32" />
         </button>
+        <button
+          type="button"
+          aria-label="Mark as in progress"
+          title="Mark as In Progress"
+          disabled={status === "In Progress"}
+          onClick={() => handleStatus("In Progress")}
+        >
+          <img src="/sidebar2.png" alt="" width="7" height="20" />
+        </button>
       </div>
+
       {editing && (
-              <EditTaskDialog key={id} task={task} onClose={() => setEditing(false)} />
-            )}
+        <EditTaskDialog key={id} task={task} onClose={() => setEditing(false)} />
+      )}
     </section>
   );
 }

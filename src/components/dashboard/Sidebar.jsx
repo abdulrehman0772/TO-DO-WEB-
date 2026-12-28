@@ -1,24 +1,31 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase";
-import { navItems } from "../../data/dashboardData";
 import { clearTasks } from "../../tasks";
+import { clearProfile, getProfile, watchProfile } from "../../profile";
+import { navItems } from "../../data/dashboardData";
 
 export default function Sidebar({ active = "Dashboard" }) {
+  const [, setTick] = useState(0);
   const navigate = useNavigate();
-  const user = auth.currentUser;
+  watchProfile(setTick);
+
+  const { firstName, lastName } = getProfile();
+  const fullName = `${firstName} ${lastName}`.trim() || "User";
 
   const handleLogout = async () => {
-  await signOut(auth);
-  clearTasks();
-  navigate("/signin");
-};
+    await signOut(auth);
+    clearTasks();
+    clearProfile();
+    navigate("/signin");
+  };
 
   return (
     <aside className="dash__sidebar">
       <div className="dash__profile">
-        <h2>{user?.displayName || "User"}</h2>
-        <p>{user?.email}</p>
+        <h2>{fullName}</h2>
+        <p>{auth.currentUser?.email}</p>
       </div>
 
       <nav aria-label="Dashboard">

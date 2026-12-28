@@ -141,3 +141,7 @@
   color: #000;
   font-weight: 600;
 }
+.vital__actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

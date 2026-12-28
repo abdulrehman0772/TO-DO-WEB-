@@ -137,3 +137,13 @@ export async function updateTask(id, changes) {
   tasks = tasks.map((t) => (t.id === id ? { ...t, ...changes } : t));
   notify();
 }
+export async function setTaskStatus(id, status) {
+  const changes = {
+    status,
+    completedAt: status === "Completed" ? Date.now() : null,
+  };
+
+  await updateDoc(doc(db, "tasks", id), changes);
+  tasks = tasks.map((t) => (t.id === id ? { ...t, ...changes } : t));
+  notify();
+}

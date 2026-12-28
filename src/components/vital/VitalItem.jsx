@@ -24,7 +24,7 @@ export default function VitalItem({ task, selected }) {
         }
       }}
     >
-      <span className={`task__dot task__dot--${slug(priority)}`} />
+     <span className={`task__dot task__dot--${slug(status)}`} />
       <span className="task__more" aria-hidden="true">•••</span>
 
       <div className="task__text">

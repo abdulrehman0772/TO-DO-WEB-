@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../firebase";
+import { loadProfile } from "../profile";
 import "./SignUp.css";
 
 const fields = [
@@ -55,7 +56,7 @@ export default function SignUp() {
       email: form.email,
       createdAt: serverTimestamp(),
     });
-
+await loadProfile();
     navigate("/");
   } catch (err) {
     const messages = {
