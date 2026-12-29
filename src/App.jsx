@@ -20,7 +20,7 @@ import Help from "./pages/Help";
 import NotFound from "./pages/NotFound";
 
 import "./App.css";
-
+import "./responsive.css";
 function Home() {
   return (
     <>

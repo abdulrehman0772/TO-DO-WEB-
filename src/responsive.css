@@ -1,0 +1,765 @@
+/* =========================================================
+   Responsive rules. Import this LAST in App.jsx.
+   1440px and wider is unchanged. Rules are ordered from the
+   largest breakpoint to the smallest, so smaller ones win.
+   ========================================================= */
+
+/* ---------- 1440px and below: the fixed 1170px layout shrinks ---------- */
+@media (max-width: 1440px) {
+  :root {
+    --page-gutter: clamp(16px, 9.375vw, 135px); /* 135px at 1440px */
+  }
+
+  main {
+    width: 100%;
+    max-width: 1440px;
+  }
+
+  /* home page */
+  .hero__banner {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1170 / 368;
+  }
+
+  .flash {
+    margin-left: var(--page-gutter);
+  }
+
+  .flash__head {
+    width: auto;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .flash > .flash__head,
+  .cat > .flash__head {
+    margin-right: var(--page-gutter);
+  }
+
+  .flash__more {
+    width: auto;
+    margin-right: var(--page-gutter);
+  }
+
+  .divider {
+    width: auto;
+    margin-left: var(--page-gutter);
+    margin-right: var(--page-gutter);
+  }
+
+  .cat {
+    margin-left: var(--page-gutter);
+  }
+
+  .best {
+    margin-left: var(--page-gutter);
+    margin-right: var(--page-gutter);
+  }
+
+  .best__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+  }
+
+  .best__list img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 270 / 350;
+  }
+
+  .best__banner {
+    width: calc(100% - 2 * var(--page-gutter));
+    height: auto;
+    aspect-ratio: 1170 / 500;
+    margin-left: var(--page-gutter);
+    margin-right: var(--page-gutter);
+  }
+
+  .arrival {
+    margin-left: var(--page-gutter);
+    margin-right: var(--page-gutter);
+    container-type: inline-size;
+  }
+
+  .arrival__grid {
+    grid-template-rows: repeat(2, 24.36cqw); /* 285 / 1170 of the width */
+  }
+
+  .services {
+    margin-left: clamp(16px, 17.99vw, 259px);
+    margin-right: clamp(16px, 16.53vw, 238px);
+    gap: 24px;
+  }
+
+  .footer {
+    min-width: 0;
+    height: auto;
+  }
+
+  .footer__top {
+    grid-template-columns:
+      minmax(0, 306fr) minmax(0, 264fr) minmax(0, 211fr)
+      minmax(0, 198fr) minmax(0, 191fr);
+    gap: 24px;
+    height: auto;
+    min-height: 380px;
+    padding: 80px var(--page-gutter) 40px;
+  }
+
+  .footer__form {
+    width: 100%;
+    max-width: 217px;
+  }
+
+  .footer__bottom {
+    height: auto;
+    min-height: 60px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  /* sign up and sign in */
+  .signup__card,
+  .signin__card {
+    width: 100%;
+    max-width: 1236px;
+    height: auto;
+    min-height: 767px;
+  }
+
+  .signup__card {
+    grid-template-columns: minmax(0, 630fr) minmax(0, 606fr);
+  }
+
+  .signin__card {
+    grid-template-columns: minmax(0, 559fr) minmax(0, 627fr);
+  }
+
+  .signup__form,
+  .signin__form {
+    width: 100%;
+    max-width: 559px;
+  }
+
+  .signup__input {
+    width: 100%;
+  }
+
+  .signup__art img,
+  .signin__art img {
+    max-width: 100%;
+  }
+}
+
+/* ---------- 1280px and below ---------- */
+@media (max-width: 1280px) {
+  /* navbar */
+  .navbar__links {
+    gap: 28px;
+  }
+
+  .navbar__actions {
+    gap: 16px;
+  }
+
+  .search {
+    width: 200px;
+  }
+
+  /* dashboard pages */
+  .dash__logo {
+    width: 280px;
+    padding-left: 40px;
+  }
+
+  .dash__body {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .dash__sidebar {
+    padding: 32px 16px 32px 32px;
+  }
+
+  .dash__main {
+    padding: 0 32px 24px 40px;
+  }
+
+  .dash__welcome h1 {
+    font-size: 30px;
+  }
+}
+
+/* ---------- 1024px and below: tablets ---------- */
+@media (max-width: 1024px) {
+  /* home page */
+  .topbar {
+    font-size: 13px;
+  }
+
+  .navbar {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 12px;
+    padding: 16px var(--page-gutter);
+  }
+
+  .navbar > nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .navbar__links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 28px;
+  }
+
+  .flash__row {
+    flex-wrap: wrap;
+    gap: 16px 40px;
+  }
+
+  .best__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+    min-height: 0;
+  }
+
+  /* dashboard pages: one column */
+  .dash__header {
+    padding-right: 32px;
+  }
+
+  .dash__panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .dash__tasks,
+  .dash__done-list {
+    flex: none;
+    max-height: 560px;
+  }
+
+  .vital__main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .vital__items {
+    flex: none;
+    max-height: 520px;
+  }
+
+  .vital__detail {
+    min-height: 460px;
+  }
+
+  /* Add and Edit Task dialogs: the dark background scrolls if needed */
+  .atd__overlay {
+    align-items: flex-start;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .atd {
+    padding: 24px 20px;
+  }
+
+  .atd__box {
+    padding: 12px;
+  }
+
+  .atd__lower {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .atd__priority-row {
+    flex-wrap: wrap;
+    gap: 12px 28px;
+  }
+
+  .atd__done {
+    margin: 24px 0 0;
+  }
+
+  .atd__error {
+    position: static;
+    display: block;
+    margin-top: 12px;
+  }
+}
+
+/* ---------- 900px and below: sign up and sign in ---------- */
+@media (max-width: 900px) {
+  .signup,
+  .signin {
+    height: auto;
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+
+  .signup__card,
+  .signin__card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 32px 20px;
+  }
+
+  .signup__art,
+  .signin__art {
+    display: none;
+  }
+
+  .signup__form,
+  .signin__form {
+    margin: 0 auto;
+  }
+}
+
+/* ---------- 768px and below: phones ---------- */
+@media (max-width: 768px) {
+  :root {
+    --page-gutter: 24px;
+  }
+
+  /* home page */
+  .topbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    height: auto;
+    min-height: 48px;
+    padding: 8px var(--page-gutter);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .topbar__lang {
+    position: static;
+    transform: none;
+    font-size: 12px;
+  }
+
+  .hero {
+    margin-top: 24px;
+  }
+
+  .flash {
+    margin-top: 64px;
+  }
+
+  .divider {
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+
+  .cat + .divider {
+    margin-top: 40px;
+  }
+
+  .best {
+    margin-top: 48px;
+  }
+
+  .best__list {
+    gap: 16px;
+  }
+
+  .best__banner {
+    margin-top: 64px;
+    margin-bottom: 64px;
+  }
+
+  .arrival__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 16px;
+  }
+
+  .arrival__grid img {
+    height: auto;
+  }
+
+  .arrival__big {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .arrival__wide {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 2 / 1;
+  }
+
+  .arrival__small {
+    aspect-ratio: 1 / 1;
+  }
+
+  .services {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin: 64px var(--page-gutter);
+  }
+
+  .footer__top {
+    padding: 56px var(--page-gutter) 32px;
+  }
+
+  /* dashboard header */
+  .dash__header {
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 0;
+    padding: 12px 16px;
+  }
+
+  .dash__logo {
+    width: auto;
+    padding-left: 0;
+    font-size: 26px;
+  }
+
+  .dash__search {
+    order: 3;
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+
+  .dash__date {
+    margin-left: 8px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  /* sidebar becomes a strip on top */
+  .dash__body {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+  }
+
+  .dash__sidebar {
+    margin: 0 16px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .dash__profile h2 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .dash__nav {
+    flex-direction: row;
+    gap: 8px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+  }
+
+  .dash__nav > li {
+    flex-shrink: 0;
+  }
+
+  .dash__nav-item {
+    width: auto;
+    height: 44px;
+    padding: 0 14px;
+    gap: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .dash__logout {
+    align-self: flex-start;
+    margin-top: 12px;
+  }
+
+  .dash__main {
+    padding: 24px 16px;
+  }
+
+  .dash__welcome {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .dash__welcome h1 {
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .dash__team {
+    flex-wrap: wrap;
+  }
+
+  .dash__invite {
+    margin-left: 8px;
+  }
+
+  .dash__panel {
+    padding: 12px;
+  }
+
+  .dash__card {
+    padding: 16px;
+  }
+
+  .task,
+  .task.vital-item {
+    padding: 14px 14px 12px 34px;
+  }
+
+  .task__meta {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .vital__list {
+    padding: 16px;
+  }
+
+  .vital__detail,
+  .help__detail {
+    padding: 16px 16px 72px;
+  }
+
+  .vital__img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .vital__desc {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  /* settings and change password */
+  .account {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .account__title {
+    font-size: 20px;
+  }
+
+  .account__user {
+    margin: 28px 0 32px;
+  }
+
+  .account__form {
+    padding: 20px 16px;
+  }
+
+  .account__form--password {
+    min-height: 0;
+  }
+
+  .account__buttons {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- 600px and below ---------- */
+@media (max-width: 600px) {
+  .navbar__actions {
+    order: 2;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .search {
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* ---------- 480px and below: small phones ---------- */
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: 16px;
+  }
+
+  .footer__top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flash__title {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .countdown,
+  .countdown__group {
+    gap: 8px;
+  }
+
+  .countdown__value,
+  .countdown__sep {
+    font-size: 24px;
+  }
+
+  .countdown__value {
+    line-height: 24px;
+  }
+
+  .best__list {
+    gap: 12px;
+  }
+
+  .task {
+    grid-template-columns: minmax(0, 1fr) 72px;
+  }
+
+  .task__img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .done {
+    grid-template-columns: minmax(0, 1fr) 64px;
+  }
+
+  .done__img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .donut {
+    width: 80px;
+    height: 80px;
+  }
+
+  .dash__legend {
+    font-size: 11px;
+  }
+
+  .notfound__code {
+    font-size: 96px;
+  }
+}
+
+/* ---------- 400px and below ---------- */
+@media (max-width: 400px) {
+  .dash__date {
+    display: none;
+  }
+}
+/* ---------- menu button and dropdown sidebar ---------- */
+.dash__menu-btn,
+.dash__backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* the header stays above the dark background, so the button can close the menu */
+  .dash__header {
+    position: relative;
+    z-index: 45;
+  }
+
+  /* bell and calendar are replaced by the menu button */
+  .dash__header-right .dash__icon-btn {
+    display: none;
+  }
+
+  .dash__menu-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(255, 103, 103, 1);
+  }
+
+  /* the three lines */
+  .dash__menu-btn span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  /* the three lines turn into an X while the menu is open */
+  .dash__menu-btn.is-open span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .dash__menu-btn.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .dash__menu-btn.is-open span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* click outside the menu to close it */
+  .dash__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  /* the sidebar is a dropdown, hidden until the button is pressed */
+  .dash__body {
+    position: relative;
+  }
+
+  .dash__sidebar {
+    display: none;
+    position: absolute;
+    top: -12px;
+    left: 16px;
+    right: 16px;
+    z-index: 50;
+    margin: 0;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+  }
+
+  .dash__sidebar.is-open {
+    display: flex;
+  }
+
+  .dash__nav {
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 0;
+    overflow: visible;
+  }
+
+  .dash__nav-item {
+    width: 100%;
+    height: 48px;
+  }
+
+  .dash__logout {
+    align-self: stretch;
+    width: 100%;
+    margin-top: 12px;
+  }
+}

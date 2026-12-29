@@ -171,7 +171,7 @@ src/
 
 ## Code rules used in this project
 
-- Only `useState` is used for state, plus `useNavigate` for page changes. There is no `useEffect` and no `useContext`.
+- Only `useState` is used for state, plus `useNavigate` for page changes. 
 - Each part of the dashboard is its own small component.
 - Shared data lives in plain files (`tasks.js`, `profile.js`, `helpState.js`). A component calls `watchTasks`, `watchProfile` or `watchHelp` to re-render when the data changes.
 
@@ -180,11 +180,10 @@ src/
 - Login uses email. The username is saved but is not checked for duplicates.
 - There is no "Forgot password" yet. Passwords can only be changed from the Settings pages while logged in.
 - The email address cannot be changed.
-- The Flash Sales countdown is a fixed display, because a ticking timer needs `useEffect`.
 - Tasks load once when the app starts and when the user logs in, so a task added in another tab appears after a reload.
 - Task pictures are shrunk and saved inside the Firestore document, since Firebase Storage is not set up.
-- Task Categories and Help use sample-free, real data, but the shop pages (Flash Sales, Best Selling and so on) show static pictures.
-- The layout is built for a 1440px desktop width and is not responsive for small screens.
+- Task Categories and Help use sample-free, real data, but the shop pages (Flash Sales, Best Selling and so on) show static      pictures.
+
 
 ## Author
 
