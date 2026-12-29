@@ -16,6 +16,7 @@ import ChangePassword from "./pages/ChangePassword";
 import VitalTask from "./pages/VitalTask";
 import MyTask from "./pages/MyTask";
 import TaskCategories from "./pages/TaskCategories";
+import NotFound from "./pages/NotFound";
 import "./App.css";
 
 function Home() {
@@ -43,6 +44,7 @@ export default function App() {
       <Route path="/" element={<Home />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/signin" element={<SignIn />} />
+      <Route path="*" element={<NotFound />} />
       <Route
   path="/dashboard"
   element={
@@ -91,6 +93,7 @@ export default function App() {
     </ProtectedRoute>
   }
 />
+
     </Routes>
   );
 }

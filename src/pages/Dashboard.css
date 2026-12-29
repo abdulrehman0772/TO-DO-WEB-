@@ -179,12 +179,12 @@
   gap: 3px;
 }
 
-.dash__team img {
+/* .dash__team imgS {
   width: 38px;
   height: 38px;
   border-radius: 6px;
   object-fit: cover;
-}
+} */
 
 .dash__more {
   display: flex;

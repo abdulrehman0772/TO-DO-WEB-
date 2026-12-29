@@ -247,3 +247,19 @@
   color: #000;
   font-weight: 600;
 }
+/* the two panels can no longer be stretched by long text */
+.vital__main {
+  grid-template-columns: minmax(0, 424fr) minmax(0, 512fr);
+}
+
+.vital__list,
+.vital__detail,
+.vital__head,
+.vital__info {
+  min-width: 0;
+}
+
+.vital__name,
+.vital__desc {
+  overflow-wrap: anywhere;
+}

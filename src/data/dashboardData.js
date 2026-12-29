@@ -4,7 +4,7 @@ export const navItems = [
   { label: "My Task", icon: "/sidebar3.png", activeIcon: "/sidebar3-active.png", path: "/my-task" },
   { label: "Task Categories", icon: "/sidebar4.png", activeIcon: "/sidebar4-active.png", color:"rgba(255, 103, 103, 1)", path: "/task-categories" },
   { label: "Settings", icon: "/sidebar5.png", activeIcon: "/sidebar5-active.png", color:"rgba(255, 103, 103, 1)", path: "/settings" },
-  { label: "Help", icon: "/sidebar6.png" },
+  { label: "Help", icon: "/sidebar6.png", activeIcon: "/sidebar6-active.png", path: "/help" },
 ];
 
 
