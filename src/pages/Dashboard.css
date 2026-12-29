@@ -1,3 +1,7 @@
+.dash__header,
+.dash__sidebar {
+  font-family: "Poppins", sans-serif;
+}
 .dash {
   min-height: 100vh;
   background: #fff;
@@ -45,7 +49,7 @@
   min-width: 0;
   border: 0;
   background: transparent;
-  font: 600 12px "Poppins", sans-serif;
+  font: 600 12px "Montserrat", sans-serif;
   color: #000;
 }
 
@@ -504,7 +508,7 @@
   object-fit: cover;
 }
 
-/* keep the whole page the size of the design and center it when the screen is wider */
+/*  when the screen is wider panel dont change its position */
 .dash {
   width: 100%;
   max-width: 1920px;
