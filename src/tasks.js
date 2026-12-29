@@ -4,6 +4,7 @@ import { auth, db } from "./firebase";
 
 let tasks = [];
 let selectedId = null;
+let category = "Not Started";
 const refreshers = new Set();
 
 // re-renders every card that called watchTasks
@@ -146,4 +147,22 @@ export async function setTaskStatus(id, status) {
   await updateDoc(doc(db, "tasks", id), changes);
   tasks = tasks.map((t) => (t.id === id ? { ...t, ...changes } : t));
   notify();
+}
+export function selectCategory(name) {
+  category = name;
+  selectedId = null; // show the first task of the new category
+  notify();
+}
+
+export function getCategory() {
+  return category;
+}
+
+// tasks whose status matches the chosen category
+export function getCategoryTasks() {
+  return tasks.filter((t) => t.status === category);
+}
+
+export function getSelectedCategoryTask() {
+  return pickSelected(getCategoryTasks());
 }

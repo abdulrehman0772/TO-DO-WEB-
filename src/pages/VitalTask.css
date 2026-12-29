@@ -145,3 +145,105 @@
   opacity: 0.45;
   cursor: default;
 }
+/* Task Categories dropdown */
+.catpick {
+  position: relative;
+  align-self: flex-start;
+  margin-bottom: 14px;
+}
+
+.catpick .vital__title {
+  margin: 0;
+}
+
+.vital__title.catpick__title::after {
+  width: 100px;
+}
+
+.catpick__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font: inherit;
+}
+
+/* chevron drawn with CSS, so it needs no picture */
+.catpick__chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  transform: rotate(45deg);
+}
+
+.catpick__chevron.is-open {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.catpick__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  min-width: 210px;
+  margin-top: 8px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #a1a3ab;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.catpick__menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.catpick__menu button:hover,
+.catpick__menu button.is-active {
+  background: #f5f8ff;
+}
+
+.catpick__menu em {
+  margin-left: auto;
+  color: #a1a3ab;
+  font-style: normal;
+}
+
+.catpick__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.catpick__dot--not-started {
+  background: #f21e1e;
+}
+
+.catpick__dot--in-progress {
+  background: #0225ff;
+}
+
+.catpick__dot--completed {
+  background: #05a301;
+}
+
+.catpick__current {
+  margin: 0 0 12px;
+  color: #747474;
+  font-size: 12px;
+}
+
+.catpick__current b {
+  color: #000;
+  font-weight: 600;
+}
