@@ -18,9 +18,9 @@ export default function SignIn() {
     try {
       setError("");
       await signInWithEmailAndPassword(auth, form.email, form.password);
-      await loadProfile();   // <-- new line: loads the saved name, contact and position
+      await loadProfile();   
       await loadTasks();
-      navigate("/");         // use "/dashboard" to open the dashboard after login
+      navigate("/dashboard");         
     } catch (err) {
       const messages = {
         "auth/invalid-credential": "Wrong email or password.",

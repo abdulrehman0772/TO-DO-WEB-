@@ -57,7 +57,7 @@ export default function SignUp() {
       createdAt: serverTimestamp(),
     });
 await loadProfile();
-    navigate("/");
+    navigate("/dashboard");
   } catch (err) {
     const messages = {
       "auth/email-already-in-use": "This email is already registered.",
